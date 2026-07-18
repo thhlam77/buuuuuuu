@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥺</title>
+    <!-- Nhúng Font chữ mập mập siêu cute -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-gradient: radial-gradient(circle at 50% 50%, #fff2f6 0%, #ffe5ec 100%);
+            --card-bg: rgba(255, 255, 255, 0.4);
+            --card-blur: blur(20px);
+            --card-border: rgba(255, 255, 255, 0.7);
+            --primary-pink: #ff7597;
+            --dark-pink: #ff477e;
+            --text-color: #6c4b57;
+            --key-bg: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'DynaPuff', 'Segoe UI', cursive, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        /* --- BACKGROUND TRÁI TIM TINH TẾ --- */
+        .heart-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart-particle {
+            position: absolute;
+            background: linear-gradient(135deg, #ffb3c6, #ff7597);
+            display: inline-block;
+            transform: rotate(-45deg);
+            opacity: 0;
+            border-radius: 3px;
+            filter: drop-shadow(0 3px 6px rgba(255, 117, 151, 0.2));
+            animation: floatUp 6s infinite linear;
+        }
+
+        .heart-particle::before,
+        .heart-particle::after {
+            content: "";
+            background: inherit;
+            border-radius: 50%;
+            position: absolute;
+        }
+        .heart-particle::before { width: 100%; height: 100%; top: -50%; left: 0; }
+        .heart-particle::after { width: 100%; height: 100%; top: 0; left: 50%; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) rotate(-45deg) scale(0.3); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.7; }
+            100% { transform: translateY(-15vh) rotate(-20deg) scale(1); opacity: 0; }
+        }
+
+        /* --- CONTAINER CHỐNG TRÀN --- */
+        .container {
+            background: var(--card-bg);
+            backdrop-filter: var(--card-blur);
+            -webkit-backdrop-filter: var(--card-blur);
+            padding: 30px 25px;
+            border-radius: 35px;
+            box-shadow: 0 20px 40px rgba(255, 117, 151, 0.12), 
+                        inset 0 0 15px rgba(255, 255, 255, 0.4);
+            width: 90%;
+            max-width: 380px; 
+            max-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            z-index: 10;
+            border: 1.5px solid var(--card-border);
+            overflow-y: auto;
+        }
+
+        .container::-webkit-scrollbar { width: 0px; }
+
+        .page { display: none; width: 100%; }
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* --- STICKER MÈO HÌNH VUÔNG BO GÓC CUTE --- */
+        .cat-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 20px;
+            border: 4px solid white;
+            box-shadow: 0 8px 16px rgba(255, 117, 151, 0.2);
+            object-fit: cover;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- TRANG MẬT KHẨU --- */
+        .pass-header { margin-bottom: 25px; }
+        h2.pass-title { font-size: 1.25rem; font-weight: bold; }
+        .pass-sub { font-size: 0.8rem; color: rgba(108, 75, 87, 0.7); margin-top: 5px; }
+
+        .pass-display { display: flex; gap: 14px; justify-content: center; margin-bottom: 25px; }
+        .pass-dot {
+            width: 14px;
+            height: 14px;
+            border: 2px solid var(--primary-pink);
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            background-color: transparent;
+        }
+        .pass-dot.active {
+            background-color: var(--primary-pink);
+            transform: scale(1.2);
+            box-shadow: 0 0 8px rgba(255, 117, 151, 0.7);
+        }
+
+        .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; width: 100%; padding: 0 5px; }
+        .key {
+            background-color: var(--key-bg);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            aspect-ratio: 1;
+            font-size: 1.3rem;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .key:active { transform: scale(0.88); background-color: rgba(255, 255, 255, 0.8); }
+        .key.special { color: var(--dark-pink); font-size: 1rem; font-weight: bold; background-color: rgba(255, 255, 255, 0.2); }
+        .error-msg { color: var(--dark-pink); font-size: 0.85rem; margin-top: 15px; height: 20px; font-weight: bold; }
+
+        /* --- TRANG GIẬN NHAU --- */
+        h2.ask-title { font-size: 1.25rem; margin-bottom: 25px; line-height: 1.5; min-height: 60px;}
+        
+        .btn-group {
+            display: flex;
+            width: 100%;
+            height: 120px;
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 20px rgba(255, 117, 151, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            color: white;
+            font-weight: bold;
+        }
+        .btn-primary:hover { transform: scale(1.05) translateX(-50%); box-shadow: 0 10px 25px rgba(255, 117, 151, 0.4); }
+
+        /* KHÓA CHẶT NÚT YES KHÔNG CHO DI CHUYỂN */
+        .btn-yes {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        /* CHỈ CÓ NÚT NO LÀ DI CHUYỂN LUNG TUNG */
+        .btn-no {
+            background: rgba(255, 255, 255, 0.85);
+            color: #777;
+            position: absolute;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            z-index: 20;
+        }
+
+        /* --- TRANG VIDEO DỌC CHUẨN 9:16 --- */
+        .video-wrapper {
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            aspect-ratio: 9 / 16;
+            background: #000;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        video { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heartBg"></div>
+
+    <div class="container">
+        
+        <!-- TRANG 1: MẬT KHẨU -->
+        <div class="page active" id="page1">
+            <div class="pass-header">
+                <h2 class="pass-title">Nhập mật mã bí mật (sinh nhật của mí người á) 🤐</h2>
+                <div class="pass-sub">Nhập đúng 8 ô tròn để tiến vào nha</div>
+            </div>
+            
+            <div class="pass-display">
+                <div class="pass-dot"></div><div class="pass-dot"></div><div class="pass-dot"></div><div class="pass-dot"></div>
+                <div class="pass-dot"></div><div class="pass-dot"></div><div class="pass-dot"></div><div class="pass-dot"></div>
+            </div>
+
+            <div class="keypad">
+                <button class="key" onclick="pressKey('1')">1</button><button class="key" onclick="pressKey('2')">2</button><button class="key" onclick="pressKey('3')">3</button>
+                <button class="key" onclick="pressKey('4')">4</button><button class="key" onclick="pressKey('5')">5</button><button class="key" onclick="pressKey('6')">6</button>
+                <button class="key" onclick="pressKey('7')">7</button><button class="key" onclick="pressKey('8')">8</button><button class="key" onclick="pressKey('9')">9</button>
+                <button class="key special" onclick="clearPass()">Xoá</button><button class="key" onclick="pressKey('0')">0</button><button class="key special" onclick="checkPassword()">✓</button>
+            </div>
+            <div class="error-msg" id="errorMsg"></div>
+        </div>
+
+        <!-- TRANG 2: THA LỖI NHA -->
+        <div class="page" id="page2">
+            <img class="cat-avatar" id="catSticker" src="https://files.catbox.moe/butccw.jpg" alt="cat">
+            <h2 class="ask-title" id="textPage2">Bu tha lỗi cho bé nhaaa... 🥺👉👈</h2>
+            
+            <div class="btn-group">
+                <!-- Nút này đứng yên cố định xinh xắn ở giữa -->
+                <button class="btn btn-primary btn-yes" onclick="goNext()">Dạaa</button>
+                <!-- Nút này nhảy lung tung né chuột -->
+                <button class="btn btn-no" id="btnNo" onmouseover="moveButton()" onclick="moveButton()">Không bao giờ</button>
+            </div>
+        </div>
+
+        <!-- TRANG 3: VIDEO DỌC -->
+        <div class="page" id="page3">
+            <h2 class="ask-title" style="margin-bottom: 5px;">Yêu bu nhất luônnnn</h2>
+            <div class="video-wrapper">
+                <video id="myVideo" controls loop playsinline>
+                    <source src="vid/video.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 1. BACKGROUND TIM ---
+        const heartBg = document.getElementById('heartBg');
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            const size = Math.random() * 14 + 10;
+            heart.style.width = `${size}px`; heart.style.height = `${size}px`;
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 4 + 's';
+            heartBg.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 350);
+
+        // --- 2. MẬT KHẨU ---
+        const CORRECT_PASSWORD = "29082011"; 
+        let currentPass = "";
+        const dots = document.querySelectorAll('.pass-dot');
+        const errorMsg = document.getElementById('errorMsg');
+
+        function pressKey(key) {
+            if (currentPass.length < 8) { currentPass += key; updateDots(); errorMsg.innerText = ""; }
+        }
+        function clearPass() { currentPass = ""; updateDots(); errorMsg.innerText = ""; }
+        function updateDots() {
+            dots.forEach((dot, index) => {
+                if (index < currentPass.length) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+        }
+        function checkPassword() {
+            if (currentPass === CORRECT_PASSWORD) {
+                document.getElementById('page1').classList.remove('active');
+                document.getElementById('page2').classList.add('active');
+                resetNoButton();
+            } else {
+                errorMsg.innerText = "Hông đúng mã rùi, nhập lại .. 🥺";
+                clearPass();
+            }
+        }
+
+        // --- 3. DANH SÁCH 6 LINK STICKER MÈO SIÊU CUTE ---
+        const catImages = [
+            "https://files.catbox.moe/butccw.jpg",
+            "https://files.catbox.moe/ronnml.jpg",
+            "https://files.catbox.moe/kzjc4v.jpg",
+            "https://files.catbox.moe/jqb0q8.jpg",
+            "https://i.pinimg.com/736x/58/14/2a/58142ac7f6a73d5f4faf4c5f6ed6e9b5.jpg", // Mèo Pinterest 1
+            "https://i.pinimg.com/736x/ae/41/ed/ae41ed0c31504dc164248424ac743565.jpg"  // Mèo Pinterest 2
+        ];
+
+        const spamTexts = [
+            "Ơ kìa... Sao cứ bấm vào đấy thế? 😭",
+            "Tha lỗi giùm đi mờ! Đừng bấm bên đó nữa!! 😤",
+            "Bé biết lỗi rồi mà, bấm 'Dạaa' đi anh yêuu 🙏",
+            "Nút đó bị lỗi rồi hông bấm được đâu mà ráng! 😜",
+            "Huhu dỗi thật á nha, bấm nút màu hồng lẹ lênnn! 😡",
+            "Vẫn cố chấp bấm cho bằng được hả? Đau lòng quá nha 💔",
+            "Sao cứ thích từ chối bé vậy... Tha lỗi đi mờ...🥺👉👈"
+        ];
+
+        let trollCount = 0;
+
+        function resetNoButton() {
+            const btnNo = document.getElementById('btnNo');
+            btnNo.style.left = "50%";
+            btnNo.style.top = "65px";
+            btnNo.style.transform = "translateX(-50%)";
+        }
+
+        function moveButton() {
+            const btnNo = document.getElementById('btnNo');
+            const container = document.querySelector('.btn-group');
+            
+            const groupWidth = container.offsetWidth;
+            const groupHeight = container.offsetHeight;
+            const btnWidth = btnNo.offsetWidth;
+            const btnHeight = btnNo.offsetHeight;
+
+            let randomX, randomY;
+            let isOverlapping = true;
+
+            while (isOverlapping) {
+                randomX = Math.floor(Math.random() * (groupWidth - btnWidth));
+                randomY = Math.floor(Math.random() * (groupHeight - btnHeight));
+
+                // Khoảng không gian an toàn tránh đè lên nút Yes cố định ở giữa trên cùng
+                const inYesX = (randomX + btnWidth > groupWidth * 0.25) && (randomX < groupWidth * 0.75);
+                const inYesY = (randomY < 50);
+
+                if (!(inYesX && inYesY)) {
+                    isOverlapping = false;
+                }
+            }
+
+            btnNo.style.transform = "none";
+            btnNo.style.left = `${randomX}px`;
+            btnNo.style.top = `${randomY}px`;
+
+            // Thay đổi thoại
+            const textElement = document.getElementById('textPage2');
+            textElement.innerText = spamTexts[trollCount % spamTexts.length];
+            
+            // Tự động xoay vòng qua cả 6 ảnh mèo
+            const stickerElement = document.getElementById('catSticker');
+            stickerElement.src = catImages[(trollCount + 1) % catImages.length];
+
+            trollCount++;
+        }
+
+        // --- 4. PHÁT VIDEO CHUẨN ---
+        function goNext() {
+            document.getElementById('page2').classList.remove('active');
+            document.getElementById('page3').classList.add('active');
+            const video = document.getElementById('myVideo');
+            video.play();
+        }
+    </script>
+</body>
+</html>
